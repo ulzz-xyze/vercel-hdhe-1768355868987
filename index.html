@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cek Keberuntungan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  body {
+    background: url('https://files.catbox.moe/k605t1.jpg') no-repeat center center fixed;
+    background-size: cover;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* efek kabut */
+  .fog {
+    position: fixed;
+    top: 0; left: 0;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05), transparent 70%);
+    animation: fogMove 60s linear infinite;
+    pointer-events: none;
+    mix-blend-mode: lighten;
+    opacity: 0.4;
+  }
+  @keyframes fogMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .container {
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    color: #fff;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #c084fc;
+    text-shadow: 0 0 10px #9333ea;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 18px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .buttons button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    margin: 6px 0;
+    background: #1a1a1a;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 10px rgba(124,58,237,0.4);
+  }
+  .buttons button:hover {
+    background: #2b2b2b;
+    box-shadow: 0 0 18px rgba(147,51,234,0.6);
+  }
+
+  .result {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    color: #c084fc;
+    text-shadow: 0 0 8px #9333ea;
+  }
+</style>
+</head>
+<body>
+  <div class="fog"></div>
+
+  <div class="container">
+    <h1>Cek Keberuntungan</h1>
+    <input type="text" id="nama" placeholder="Masukkan nama kamu...">
+    <div class="buttons">
+      <button onclick="cek('tampan')">Cek Tampan</button>
+      <button onclick="cek('cantik')">Cek Cantik</button>
+      <button onclick="cek('hoki')">Cek Hoki</button>
+      <button onclick="cek('jelek')">Cek Jelek</button>
+      <button onclick="cek('miskin')">Cek Miskin</button>
+      <button onclick="cek('kaya')">Cek Kaya</button>
+      <button onclick="cek('pintar')">Cek Pintar</button>
+      <button onclick="cek('bodoh')">Cek Bodoh</button>
+      <button onclick="cek('jodoh')">Cek Jodoh Inisial</button>
+    </div>
+    <div class="result" id="hasil"></div>
+  </div>
+
+  <script>
+    function cek(tipe) {
+      const nama = document.getElementById('nama').value.trim();
+      if (!nama) {
+        document.getElementById('hasil').innerText = 'Masukkan nama dulu!';
+        return;
+      }
+      const hasilList = {
+        tampan: ['Ganteng banget 😎','Lumayan tampan 😁','B aja 😅','Perlu skincare bro 😂'],
+        cantik: ['Cantik parah 😍','Manis banget 🩷','B aja 😉','Perlu makeup dikit 🤭'],
+        hoki: ['Lagi hoki banget 🍀','Lumayan beruntung 😁','Agak sial dikit 😅','Kurang hoki hari ini 💀'],
+        jelek: ['Waduh... unik banget mukanya 🤣','Lumayan jelek 🙈','Masih bisa diselamatkan 😬','Gak jelek kok, beda aja 😌'],
+        miskin: ['Dompet menipis 😭','Lagi hemat 💸','Butuh kerja keras nih 🏗️','Gak papa, rezeki udah diatur 🙏'],
+        kaya: ['Sultan banget 💰','Lumayan mapan 🏦','Cukup lah 💳','Baru mau kaya nih 💪'],
+        pintar: ['IQ tinggi banget 🧠','Lumayan pintar 😁','Standar aja 🤓','Perlu belajar lagi 📚'],
+        bodoh: ['Astaga 🤦‍♂️','Masih bisa diperbaiki 😅','Butuh bimbingan nih 😬','Gak papa, semua belajar kok 🙂'],
+        jodoh: ['Inisial jodoh kamu A ❤️','Inisial jodoh kamu D 💕','Inisial jodoh kamu M 💞','Inisial jodoh kamu S 💖']
+      };
+      const hasilAcak = hasilList[tipe][Math.floor(Math.random() * hasilList[tipe].length)];
+      document.getElementById('hasil').innerText = hasilAcak;
+    }
+  </script>
+</body>
+</html>
